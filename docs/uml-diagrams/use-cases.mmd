@@ -1,0 +1,24 @@
+flowchart LR
+    Student([Student])
+    Staff([Clinic staff])
+    Reception([Reception staff])
+    Clinician([Clinician])
+    SMS([SMS sandbox])
+    Book[Book appointment]
+    View[View live queue]
+    CheckIn[Check in student]
+    WalkIn[Register walk-in]
+    Consult[Record notes and complete visit]
+    Alert[Send confirmation / near-turn alert]
+
+    Student --> Book
+    Student --> View
+    Reception --> CheckIn
+    Reception --> WalkIn
+    Clinician --> Consult
+    Book --> Alert
+    WalkIn --> Alert
+    Consult --> Alert
+    Alert --> SMS
+    Staff -. role .-> Reception
+    Staff -. role .-> Clinician

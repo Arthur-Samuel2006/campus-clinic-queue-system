@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f8f6">
+    <title>Campus Clinic | Appointments</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span><strong>Campus Clinic</strong><small>Student health services</small></span>
+        </a>
+        <a class="quiet-link" href="/staff">Staff dashboard <span aria-hidden="true">→</span></a>
+    </header>
+
+    <main class="page">
+        <section class="intro">
+            <p class="eyebrow">YOUR HEALTH, MADE SIMPLER</p>
+            <h1>Clinic appointments,<br><span>without the wait.</span></h1>
+            <p>Choose a time, get your queue token, and keep track of your visit.</p>
+        </section>
+
+        <div class="student-grid">
+            <section class="panel booking-panel">
+                <div class="panel-heading">
+                    <div><p class="eyebrow">GET STARTED</p><h2>Book a visit</h2></div>
+                    <span class="step-badge">01</span>
+                </div>
+                <form id="booking-form">
+                    <div class="field-row">
+                        <label>Full name<input name="name" autocomplete="name" maxlength="120" required></label>
+                        <label>Student ID<input name="studentId" maxlength="40" required></label>
+                    </div>
+                    <label>Mobile number<input name="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" required></label>
+                    <label>What brings you in?<textarea name="reason" rows="2" maxlength="500" required></textarea></label>
+                    <div class="field-row">
+                        <label>Appointment date<input id="booking-date" name="date" type="date" required></label>
+                        <label>Available time<select id="booking-time" name="time" required><option value="">Choose date first</option></select></label>
+                    </div>
+                    <button class="button button-primary" type="submit">Confirm appointment <span aria-hidden="true">→</span></button>
+                    <p class="form-note">Clinic hours: Monday–Friday, 9:00 AM–5:00 PM</p>
+                </form>
+                <div id="booking-result" class="notice hidden" role="status" aria-live="polite"></div>
+            </section>
+
+            <section class="panel queue-panel">
+                <div class="panel-heading">
+                    <div><p class="eyebrow">LIVE UPDATES</p><h2>Today's queue</h2></div>
+                    <span class="live-indicator"><i></i> Live</span>
+                </div>
+                <div id="queue-summary" class="queue-summary">Loading queue…</div>
+                <div id="public-queue" class="queue-list" aria-live="polite"></div>
+                <p class="privacy-note">Queue tokens and visit status are public. Personal details remain private.</p>
+            </section>
+        </div>
+        <footer>Campus Clinic · For emergencies, contact campus security or local emergency services.</footer>
+    </main>
+    <script src="/app.js" defer></script>
+</body>
+</html>

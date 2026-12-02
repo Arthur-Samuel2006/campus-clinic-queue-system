@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f8f6">
+    <title>Campus Clinic | Staff</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span><strong>Campus Clinic</strong><small>Staff dashboard</small></span>
+        </a>
+        <a class="quiet-link" href="/">Student booking <span aria-hidden="true">→</span></a>
+    </header>
+    <main class="page staff-page">
+        <section class="intro intro-small">
+            <p class="eyebrow">CLINIC OPERATIONS</p>
+            <h1>Queue <span>dashboard.</span></h1>
+            <p>Check in students, manage walk-ins, and keep visits moving.</p>
+        </section>
+        <section id="login-panel" class="panel login-panel">
+            <div class="panel-heading"><div><p class="eyebrow">STAFF ACCESS</p><h2>Sign in</h2></div></div>
+            <form id="login-form">
+                <label>Username<input name="username" autocomplete="username" required></label>
+                <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+                <button class="button button-primary" type="submit">Sign in</button>
+            </form>
+            <div id="login-message" class="notice hidden" role="alert"></div>
+        </section>
+        <section id="dashboard" class="hidden">
+            <div class="staff-toolbar panel">
+                <div><p class="eyebrow">TODAY'S WORKLIST</p><h2>Queue & appointments</h2></div>
+                <div class="toolbar-actions">
+                    <label class="date-label">Queue date<input id="staff-date" type="date"></label>
+                    <button id="walkin-toggle" class="button button-secondary" type="button">+ Walk-in</button>
+                    <button id="logout" class="button button-plain" type="button">Sign out</button>
+                </div>
+            </div>
+            <section id="walkin-panel" class="panel walkin-panel hidden">
+                <div class="panel-heading"><div><p class="eyebrow">ADD TO QUEUE</p><h2>Register walk-in</h2></div></div>
+                <form id="walkin-form">
+                    <div class="field-row">
+                        <label>Full name<input name="name" maxlength="120" required></label>
+                        <label>Student ID<input name="studentId" maxlength="40" required></label>
+                        <label>Mobile number<input name="phone" type="tel" required></label>
+                    </div>
+                    <label>Visit reason<textarea name="reason" rows="2" maxlength="500" required></textarea></label>
+                    <button class="button button-primary" type="submit">Add walk-in</button>
+                </form>
+            </section>
+            <div id="staff-message" class="notice hidden" role="status"></div>
+            <section class="panel staff-queue-panel">
+                <div class="staff-table-wrap">
+                    <table>
+                        <thead><tr><th>Token / time</th><th>Student</th><th>Reason</th><th>Status</th><th>Visit notes & actions</th></tr></thead>
+                        <tbody id="staff-queue"><tr><td colspan="5" class="empty-state">Loading queue…</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+        <footer>Consultation notes are restricted to signed-in clinic staff.</footer>
+    </main>
+    <script src="/staff.js" defer></script>
+</body>
+</html>
